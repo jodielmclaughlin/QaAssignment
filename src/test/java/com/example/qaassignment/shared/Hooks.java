@@ -22,7 +22,7 @@ public class Hooks {
 
         for(int attempt = 1; attempt <= maxAttempts; attempt++){
             try{
-                given().baseUri(ConfigReader.baseUrl()).get().then().statusCode(200);
+                given().baseUri(ConfigReader.baseUrl()).get("/actuator/health").then().statusCode(200);
 
                 return;
             }
