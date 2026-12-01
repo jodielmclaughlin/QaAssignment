@@ -7,6 +7,9 @@ import java.io.InputStream;
 import java.nio.file.Path;
 import java.util.Properties;
 
+import static java.util.concurrent.TimeUnit.SECONDS;
+import static org.awaitility.Awaitility.await;
+
 public class ConfigReader {
 
     public static final String configFile = "application.properties";
@@ -41,6 +44,10 @@ public class ConfigReader {
 
         return properties.getProperty(key);
     }
+//
+//    public static Long explicitWait(){
+//        return Long.parseLong("5");
+//    }
 
     public static String baseUrl() {
         return get("base.url");
