@@ -1,0 +1,9 @@
+api:
+    base-url: http://localhost:8080
+    process-path: /api/v1/files
+
+folders:
+  input: C:/Users/jodie.mcloughlin/Documents/file-processing/input
+  processed: C:/Users/jodie.mcloughlin/Documents/file-processing/processed
+  encoded: C:/Users/jodie.mcloughlin/Documents/file-processing/encoded
+  error: C:/Users/jodie.mcloughlin/Documents/file-processing/error

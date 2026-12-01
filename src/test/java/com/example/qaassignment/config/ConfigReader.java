@@ -1,76 +1,93 @@
 package com.example.qaassignment.config;
 
-import io.github.cdimascio.dotenv.Dotenv;
+import org.yaml.snakeyaml.Yaml;
 
-import java.io.IOException;
 import java.io.InputStream;
 import java.nio.file.Path;
-import java.util.Properties;
+import java.util.Map;
 
-import static java.util.concurrent.TimeUnit.SECONDS;
-import static org.awaitility.Awaitility.await;
 
 public class ConfigReader {
 
-    public static final String configFile = "application.properties";
-    public static final Properties properties = new Properties();
-    private static final Dotenv dotenv = Dotenv.configure().ignoreIfMissing().load();
+    private static final Map<String, Object> CONFIG = loadConfiguration();
 
 
-    static {
-        try(InputStream input = ConfigReader.class.getClassLoader().getResourceAsStream(configFile)){
-            if(input ==null){
-                throw new RuntimeException(configFile + " not found");
-            }
+    private static Map<String, Object> loadConfiguration() {
 
-            properties.load(input);
-        } catch(IOException e){
-            throw new RuntimeException( "Failed to load " + configFile);
+        String environment =
+                System.getProperty("env", "local");
+
+        String configFile =
+                "config/application-"
+                        + environment
+                        + ".yml";
+
+        InputStream inputStream =
+                ConfigReader.class
+                        .getClassLoader()
+                        .getResourceAsStream(configFile);
+
+        if (inputStream == null) {
+            throw new IllegalStateException(
+                    "Configuration file not found: "
+                            + configFile
+            );
         }
+
+        Yaml yaml = new Yaml();
+
+        return yaml.load(inputStream);
     }
 
-    public static String get(String key) {
-
-        String systemProperty = System.getProperty(key);
-        if(systemProperty != null && !systemProperty.isBlank()){
-            return systemProperty;
-        }
-        String envKey = key.replace(".", "_").toUpperCase();
-        String envValue = dotenv.get(envKey);
-
-        if (envValue != null && !envValue.isBlank()) {
-            return envValue;
-        }
-
-        return properties.getProperty(key);
+    @SuppressWarnings("unchecked")
+    private static Map<String, Object> section(
+            String name
+    ) {
+        return (Map<String, Object>) CONFIG.get(name);
     }
-//
-//    public static Long explicitWait(){
-//        return Long.parseLong("5");
-//    }
+
 
     public static String baseUrl() {
-        return get("base.url");
+        return section("api")
+                .get("base-url")
+                .toString();
     }
 
     public static String processPath() {
-        return get("api.process.path");
+        return section("api")
+                .get("process-path")
+                .toString();
     }
 
     public static Path inputFolder() {
-        return Path.of(get("folders.input"));
+        return Path.of(
+                section("folders")
+                        .get("input")
+                        .toString()
+        );
     }
 
     public static Path processedFolder() {
-        return Path.of(get("folders.processed"));
+        return Path.of(
+                section("folders")
+                        .get("processed")
+                        .toString()
+        );
     }
 
     public static Path encodedFolder() {
-        return Path.of(get("folders.encoded"));
+        return Path.of(
+                section("folders")
+                        .get("encoded")
+                        .toString()
+        );
     }
 
     public static Path errorFolder() {
-        return Path.of(get("folders.error"));
+        return Path.of(
+                section("folders")
+                        .get("error")
+                        .toString()
+        );
     }
-
 }

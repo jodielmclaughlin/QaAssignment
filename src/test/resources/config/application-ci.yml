@@ -1,0 +1,9 @@
+api:
+  base-url: http://localhost:8080
+  process-path: /api/v1/files
+
+folders:
+  input: C:/ProgramData/Jenkins/file-processing/input
+  processed: C:/ProgramData/Jenkins/file-processing/processed
+  encoded: C:/ProgramData/Jenkins/file-processing/encoded
+  error: C:/ProgramData/Jenkins/file-processing/error

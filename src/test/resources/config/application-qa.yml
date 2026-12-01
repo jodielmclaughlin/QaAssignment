@@ -1,0 +1,9 @@
+api:
+  base-url: https://qa-file-processing.example.com
+  process-path: /api/v1/files
+
+folders:
+  input: //qa-server/file-processing/input
+  processed: //qa-server/file-processing/processed
+  encoded: //qa-server/file-processing/encoded
+  error: //qa-server/file-processing/error
