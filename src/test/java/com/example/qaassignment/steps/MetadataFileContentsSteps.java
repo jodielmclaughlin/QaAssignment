@@ -1,5 +1,6 @@
 package com.example.qaassignment.steps;
 
+import com.example.qaassignment.shared.AwaitilityUtils;
 import com.example.qaassignment.shared.ZipProcessingClient;
 import com.example.qaassignment.support.ScenarioContext;
 import com.example.qaassignment.support.TestFileFactory;
@@ -50,6 +51,9 @@ public class MetadataFileContentsSteps {
     public void iLoadTheXMLFile(String filename, String zipName) throws Exception {
         Path zipPath = processedFolder().resolve(zipName);
 
+        AwaitilityUtils.waitForCondition(
+                () -> Files.isRegularFile(zipPath)
+        );
 
         assertTrue(Files.isRegularFile(zipPath), "XML file not found at: " + zipPath.toAbsolutePath());
 

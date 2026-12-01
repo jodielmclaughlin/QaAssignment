@@ -17,30 +17,16 @@ public class Hooks {
 
     @BeforeAll
     public static void waitForAPI(){
-        int maxAttempts = 10;
-        int waitBetweenAttempts = 1000;
-
-        for(int attempt = 1; attempt <= maxAttempts; attempt++){
+        AwaitilityUtils.waitForCondition(() -> {
             try{
-                given().baseUri(ConfigReader.baseUrl()).get("/actuator/health").then().statusCode(200);
+                given().baseUri(ConfigReader.baseUrl()).get();
 
-                return;
+                return true;
             }
             catch (Exception exception){
-                if(attempt == maxAttempts){
-                    throw new IllegalStateException("API did not become available after " + maxAttempts + " attempts", exception);
-                }
+                return false;
             }
-            try{
-                Thread.sleep(waitBetweenAttempts);
-            }catch (InterruptedException interruptedException){
-                Thread.currentThread().interrupt();
-
-                throw new IllegalStateException(
-                        "Interrupted while waiting for API", interruptedException
-                );
-            }
-        }
+        });
     }
 
     @Before

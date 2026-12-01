@@ -1,5 +1,6 @@
 package com.example.qaassignment.steps;
 
+import com.example.qaassignment.shared.AwaitilityUtils;
 import com.example.qaassignment.shared.ZipProcessingClient;
 import com.example.qaassignment.support.FileSystemSupport;
 import com.example.qaassignment.support.ScenarioContext;
@@ -162,12 +163,14 @@ public class ZipProcessingSteps {
     @Then("{string} exists in the {word} folder")
     public void existsInTheFolder(String expectedFile, String folderName) {
         Path file = folder(folderName).resolve(expectedFile);
+        AwaitilityUtils.waitForCondition(() -> Files.isRegularFile(file));
         assertTrue(Files.isRegularFile(file), () -> "Expected file to exist" + file);
     }
 
     @Then("{string} no longer exists in the {word} folder")
     public void doesNotExistInTheInputFolder(String expectedFile, String folderName) {
         Path file = folder(folderName).resolve(expectedFile);
+        AwaitilityUtils.waitForCondition(() -> Files.notExists(file));
         assertTrue(Files.notExists(file), () -> "Expected file to not exist" + file);
     }
 

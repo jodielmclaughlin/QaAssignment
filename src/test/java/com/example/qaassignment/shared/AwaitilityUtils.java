@@ -6,16 +6,24 @@ import java.util.concurrent.Callable;
 import static org.awaitility.Awaitility.await;
 
 public class AwaitilityUtils {
+    private static final Duration DEFAULT_TIMEOUT =
+            Duration.ofSeconds(10);
 
-    public static void waitForCondition(Callable<Boolean> condition, long timeoutSeconds, long pollIntervalSeconds) {
+    private static final Duration DEFAULT_POLL_INTERVAL =
+            Duration.ofMillis(500);
+    private AwaitilityUtils() {
+    }
+
+    public static void waitForCondition(Callable<Boolean> condition) {
         if (condition == null) {
-            throw new IllegalArgumentException("Condition cannot be null");
+            throw new IllegalArgumentException(
+                    "Condition cannot be null"
+            );
         }
-        if (timeoutSeconds <= 0 || pollIntervalSeconds <= 0) {
-            throw new IllegalArgumentException("Timeout and poll interval must be positive");
-        }
-        await().atMost(Duration.ofSeconds(timeoutSeconds))
-                .pollInterval(Duration.ofSeconds(pollIntervalSeconds))
+
+        await()
+                .atMost(DEFAULT_TIMEOUT)
+                .pollInterval(DEFAULT_POLL_INTERVAL)
                 .ignoreExceptions()
                 .until(condition);
     }
